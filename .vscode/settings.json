@@ -1,0 +1,8 @@
+{
+  "github.copilot.enable": {
+    "*": false,
+    "python": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "editor.inlineSuggest.enabled": false
+}
