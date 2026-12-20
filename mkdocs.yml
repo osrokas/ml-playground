@@ -1,0 +1,26 @@
+site_name: ML Playground
+theme:
+  name: material
+  palette:
+    scheme: slate
+  features:
+    - content.tooltips
+nav:
+  - Home: index.md
+  - KNN: knn.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+markdown_extensions:
+  - abbr
+  - attr_list
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
