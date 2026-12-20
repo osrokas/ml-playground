@@ -1,3 +1,4 @@
+import os
 from src.ml.knn import KNN
 import numpy as np
 import pandas as pd
@@ -18,7 +19,25 @@ labels = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
 df = pd.DataFrame(data=data, columns=['x', 'y'])
 df['label'] = labels
 df['color'] = labels
-print(df)
+
+# Plot of the original data only, embedded in the mkdocs page
+data_fig = px.scatter(df, x="x", y="y", color="label")
+data_fig.update_traces(marker=dict(size=10))
+os.makedirs("docs/assets", exist_ok=True)
+data_fig.write_html("docs/assets/knn_data.html", include_plotlyjs="cdn")
+
+new_point = np.array([0, 1])
+new_row = pd.DataFrame(
+    {"x": [new_point[0]], "y": [new_point[1]], "label": "new", "color": "None"}
+)
+
+df_ = pd.concat([df, new_row], ignore_index=True)
+
+# Plot of the original data only, embedded in the mkdocs page
+data_fig = px.scatter(df_, x="x", y="y", color="label")
+data_fig.update_traces(marker=dict(size=10))
+os.makedirs("docs/assets", exist_ok=True)
+data_fig.write_html("docs/assets/knn_data_new_point.html", include_plotlyjs="cdn")
 
 
 knn_classifier = KNN(3, data, labels)
@@ -31,6 +50,9 @@ print(predicted)
 new_row = pd.DataFrame(
     {"x": [new_point[0]], "y": [new_point[1]], "label": "new", "color": [predicted]}
 )
+
+
+
 df = pd.concat([df, new_row], ignore_index=True)
 
 fig = px.scatter(

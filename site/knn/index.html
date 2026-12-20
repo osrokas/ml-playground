@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#knn-is-algorithm-where-based-on-current-data-we-trying-classify-new-data-point" class="md-skip">
+        <a href="#knn" class="md-skip">
           Skip to content
         </a>
       
@@ -239,6 +239,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -281,23 +283,14 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#knn-is-algorithm-where-based-on-current-data-we-trying-classify-new-data-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        KNN is algorithm where, based on current data, we trying classify new data point.
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#important" class="md-nav__link">
@@ -311,10 +304,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#alogirthm" class="md-nav__link">
+  <a href="#algorithm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Alogirthm
+        Algorithm
       
     </span>
   </a>
@@ -346,23 +339,14 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#knn-is-algorithm-where-based-on-current-data-we-trying-classify-new-data-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        KNN is algorithm where, based on current data, we trying classify new data point.
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#important" class="md-nav__link">
@@ -376,10 +360,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#alogirthm" class="md-nav__link">
+  <a href="#algorithm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Alogirthm
+        Algorithm
       
     </span>
   </a>
@@ -403,30 +387,59 @@
 
 
 
-  <h1>KNN</h1>
-
-<h2 id="knn-is-algorithm-where-based-on-current-data-we-trying-classify-new-data-point">KNN is algorithm where, based on current data, we trying classify new data point.</h2>
+<h1 id="knn">KNN</h1>
+<p>KNN is an algorithm that classifies a new data point based on the data we already have.</p>
 <h2 id="important">Important</h2>
 <ol>
-<li>KNN works well with low dimensional data</li>
-<li>We didn't try to train anything in KNN, instead based on our current dataset we try to established, new data point class</li>
+<li>KNN works well with low-dimensional data.</li>
+<li>There is no training step. We classify a new data point directly from the existing dataset.</li>
 </ol>
-<h2 id="alogirthm">Alogirthm</h2>
+<h2 id="algorithm">Algorithm</h2>
 <ol>
-<li>We have a data <span title="We have a dataset with n featurs. These each features has x values and it's coresponding y label"> <span class="arithmatex">\(D = \{(x_i, y_i)\}_{i=1}^{n}\)</span> </span> with <span title="Each feature is real numbers set"><span class="arithmatex">\(x_i\in \mathbb{R}^d\)</span> </span> and labels <span title="Each label is assign to class"> <span class="arithmatex">\(y_i\in \mathbb\{1,....,C\}\)</span></li>
-<li>For new given data point we calculate distance to exsitance data points using Minkowski distance.
-Minkowski distance: <br>
-<span class="arithmatex">\(dist(x,z) = \left( \sum_{r=1}^d \lvert x_r - z_r \rvert^{p} \right)^{1/p}\)</span></li>
-</ol>
+<li>
+<p>We have a dataset
+   <span title="A dataset with n examples. Each example has a feature vector x and its corresponding label y"><span class="arithmatex">\(D = \{(x_i, y_i)\}_{i=1}^{n}\)</span></span>
+   with <span title="Each feature vector is a d-dimensional vector of real numbers"><span class="arithmatex">\(x_i \in \mathbb{R}^d\)</span></span>
+   and labels <span title="Each label is assigned to one of C classes"><span class="arithmatex">\(y_i \in \{1, \dots, C\}\)</span></span>.</p>
+</li>
+<li>
+<p>For a new data point, calculate the distance to the existing data points using the Minkowski distance:</p>
+<div class="arithmatex">\[
+\text{dist}(x, z) = \left( \sum_{r=1}^{d} \lvert x_r - z_r \rvert^{p} \right)^{1/p}
+\]</div>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_distance</span><span class="p">(</span><span class="n">vector1</span><span class="p">,</span> <span class="n">vector2</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Minkowski distance calculation between two vectors"""</span>
-    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vector1</span> <span class="o">-</span> <span class="n">vector2</span><span class="p">)</span><span class="o">**</span><span class="n">p</span><span class="p">),</span><span class="mi">1</span><span class="o">/</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vector1</span> <span class="o">-</span> <span class="n">vector2</span><span class="p">)</span><span class="o">**</span><span class="n">p</span><span class="p">),</span> <span class="mi">1</span><span class="o">/</span><span class="n">p</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">distance</span>
 </code></pre></div>
-<p><br> <span class="arithmatex">\(p = 1\)</span> - Manhatan distance
-<br> <span class="arithmatex">\(p = 2\)</span> - Euclidean distance</p>
-<ol>
-<li>Select K shortest distance for a given point</li>
+<ul>
+<li><span class="arithmatex">\(p = 1\)</span>: Manhattan distance</li>
+<li><span class="arithmatex">\(p = 2\)</span>: Euclidean distance</li>
+</ul>
+</li>
+<li>
+<p>Sort the distances in ascending order: <span class="arithmatex">\(d_1 \leq d_2 \leq \dots \leq d_n\)</span></p>
+<div class="highlight"><pre><span></span><code><span class="n">sorted_distances</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">dist</span><span class="p">:</span> <span class="n">dist</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+</li>
+<li>
+<p>Select the <span class="arithmatex">\(k\)</span> smallest distances:</p>
+<div class="arithmatex">\[
+N_k(x) = \underset{S \subseteq D,\ |S|=k}{\operatorname{argmin}} \sum_{x_i \in S} d(x, x_i)
+\]</div>
+<div class="highlight"><pre><span></span><code><span class="n">sorted_distances</span> <span class="o">=</span> <span class="n">sorted_distances</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">]</span>
+</code></pre></div>
+<ul>
+<li><span class="arithmatex">\(S \subseteq D\)</span>: <span class="arithmatex">\(S\)</span> is a subset of the original dataset <span class="arithmatex">\(D\)</span>.</li>
+<li><span class="arithmatex">\(|S| = k\)</span>: the subset <span class="arithmatex">\(S\)</span> contains exactly <span class="arithmatex">\(k\)</span> points.</li>
+</ul>
+</li>
+<li>
+<p>Classify the new data point by the class that occurs most often among the <span class="arithmatex">\(k\)</span> selected neighbors:</p>
+<div class="arithmatex">\[
+\hat{y} = \underset{c \in C}{\operatorname{argmax}} \sum_{i \in N_k(x)} \mathbb{1}(y_i = c)
+\]</div>
+</li>
 </ol>
 
 
